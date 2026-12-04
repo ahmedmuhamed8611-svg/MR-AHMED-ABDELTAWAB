@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مذكرات المهندس | منصة امتحانات أ/ أحمد عبدالتواب</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2347;--navy2:#1b3566;--org:#f47b20;--yel:#ffc928;--bg:#f3f5fa;--ok:#1a9d57;--bad:#d93a3a}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Kufi Arabic','Noto Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:#162038;line-height:1.7}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 16px;border-bottom:4px solid var(--org);display:flex;align-items:center;justify-content:space-between;gap:8px}
+header b{font-size:19px;color:var(--yel);display:block;line-height:1.3}
+header small{opacity:.85;font-size:12px}
+nav button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;margin-inline-start:4px}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,35,71,.08)}
+h2{margin:.2em 0 .5em;font-size:18px;color:var(--navy)}h3{margin:.2em 0;font-size:15px;color:var(--navy)}
+label{display:block;font-size:13px;margin:8px 0 3px;color:#445}
+input,select,textarea{width:100%;padding:10px;border:1.5px solid #cfd6e6;border-radius:10px;font:inherit;font-size:14px;background:#fff}
+textarea{min-height:150px;direction:rtl}
+.btn{background:var(--org);color:#fff;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn.navy{background:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.btn.wa{background:#25a244}
+.btn.full{width:100%;margin-top:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap;background:#fff;border:1.5px solid #cfd6e6;border-radius:10px;padding:9px;font:inherit;font-size:13px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.q{border:1.5px solid #e1e6f2;border-radius:12px;padding:12px;margin-bottom:10px}
+.q img{max-width:100%;border-radius:8px;margin:6px 0}
+.opt{display:block;border:1.5px solid #cfd6e6;border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opt.sel{border-color:var(--org);background:#fff4ea}.opt.right{border-color:var(--ok);background:#e8f7ee}.opt.wrong{border-color:var(--bad);background:#fdeaea}
+.opt input{width:auto;margin-inline-end:8px}
+.timer{position:sticky;top:0;background:var(--yel);color:var(--navy);font-weight:800;text-align:center;border-radius:10px;padding:6px;margin-bottom:10px;z-index:5}
+.score{text-align:center;padding:10px}.score .n{font-size:46px;font-weight:800;color:var(--org);line-height:1.2}
+.bar{height:12px;background:#e6eaf3;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.bar.low i{background:var(--bad)}.bar.mid i{background:var(--org)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 6px;border-bottom:1px solid #e8ecf5;text-align:right}th{color:var(--navy);background:#f3f5fa}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;color:#fff}.g{background:var(--ok)}.o{background:var(--org)}.r{background:var(--bad)}
+.stat{display:flex;gap:8px}.stat div{flex:1;background:var(--navy);color:#fff;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;color:var(--yel)}
+.note{font-size:12px;color:#667;background:#fff8e1;border-radius:8px;padding:8px;margin-top:8px}
+pre{background:#f3f5fa;padding:8px;border-radius:8px;white-space:pre-wrap;font-size:12px;direction:rtl}
+.hide{display:none}
+</style></head>
+<body>
+<header><div><b>مذكرات المهندس</b><small>أ/ أحمد عبدالتواب · منصة الامتحانات الشاملة</small></div>
+<nav><button onclick="go('home')">الرئيسية</button><button onclick="go('tlogin')">المدرس</button></nav></header>
+<main id="app"></main>
+<script>
+// ====== إعدادات Supabase (حط هنا الرابط والمفتاح العام) ======
+const SB_URL='https://qyvfulwtwllbsafgigss.supabase.co'.replace(/\/(rest|auth)\/v1.*$/,'').replace(/\/$/,''), SB_KEY='sb_publishable_Vcd7XmY1zakBNL7QWpk4aA_0NnHR-Da';
+// ===============================================================
+
+const $=s=>document.querySelector(s), app=$('#app');
+const GR=['الأول الإعدادي','الثاني الإعدادي','الثالث الإعدادي','الأول الثانوي'];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+const cls=p=>p>=75?'':p>=50?'mid':'low';
+const pill=p=>`<span class="pill ${p>=75?'g':p>=50?'o':'r'}">${p}%</span>`;
+const uuid=()=>crypto.randomUUID();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let st={tab:'exams',token:sessionStorage.getItem('tk')||'',ans:{},draft:[],timer:null,stu:JSON.parse(localStorage.getItem('stu')||'null')};
+/* ---- API ---- */
+async function api(path,{method='GET',body,auth,prefer}={}){
+ if(!SB_URL)throw new Error('المنصة لسه متربطتش بقاعدة البيانات');
+ const h={apikey:SB_KEY,'Content-Type':'application/json'};if(auth)h.Authorization='Bearer '+st.token;else if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;
+ if(prefer)h.Prefer=prefer;
+ const r=await fetch(SB_URL+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body)});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){if(auth&&(r.status===401||(j&&j.code==='PGRST303'))){st.token='';sessionStorage.removeItem('tk');go('tlogin');throw new Error('الجلسة انتهت، ادخل تاني')}throw new Error((j&&(j.message||j.msg||j.error_description))||('خطأ '+r.status))}
+ return j}
+const rpc=(n,b)=>api('/rest/v1/rpc/'+n,{method:'POST',body:b});
+const busy=m=>app.innerHTML=`<div class="card"><p>${m||'جاري التحميل...'}</p></div>`;
+async function run(f){try{await f()}catch(e){alert(e.message||e)}}
+function go(v,x){Object.assign(st,x||{});clearInterval(st.timer);({home,exams,exam:()=>{},result,tlogin,tdash}[v]||home)();scrollTo(0,0)}
+/* ---- student ---- */
+function home(){
+ if(!SB_URL){app.innerHTML='<div class="card"><h2>المنصة تحت التجهيز</h2><p>لسه ما اتربطتش بقاعدة البيانات.</p></div>';return}
+ if(st.stu)return exams();
+ app.innerHTML=`<div class="card"><h2>أهلاً بيك يا بطل 👋</h2><p>اكتب بياناتك مرة واحدة وابدأ الامتحان.</p>
+<label>اسم الطالب</label><input id="n" placeholder="الاسم بالكامل">
+<label>الصف</label><select id="gr">${GR.map(g=>`<option>${g}</option>`).join('')}</select>
+<label>رقم موبايل الطالب</label><input id="p" inputmode="tel" placeholder="01xxxxxxxxx">
+<label>رقم ولي الأمر (واتساب) - اختياري</label><input id="pp" inputmode="tel" placeholder="01xxxxxxxxx">
+<button class="btn full" onclick="enter()">دخول للامتحانات</button></div>`}
+function enter(){run(async()=>{const n=$('#n').value.trim(),p=$('#p').value.trim(),pp=$('#pp').value.trim(),g=$('#gr').value;
+ if(n.length<2||p.replace(/\D/g,'').length<10||(pp&&pp.replace(/\D/g,'').length<10))return alert('من فضلك اكتب الاسم ورقم الموبايل صح');
+ const id=await rpc('register_student',{p_name:n,p_phone:p,p_grade:g,p_parent:pp});
+ st.stu={id,name:n,grade:g};localStorage.setItem('stu',JSON.stringify(st.stu));exams()})}
+function logoutStu(){st.stu=null;localStorage.removeItem('stu');home()}
+async function exams(){busy();run(async()=>{const l=await rpc('list_exams',{p_grade:st.stu.grade});
+ app.innerHTML=`<div class="card"><h2>امتحانات ${esc(st.stu.grade)}</h2><p>أهلاً ${esc(st.stu.name)} <a href="#" onclick="logoutStu();return false"><small>(مش أنا)</small></a></p>`+
+ (l.map(e=>`<div class="q"><h3>${esc(e.title)}</h3><small>${e.qcount} سؤال · ${e.minutes} دقيقة</small><button class="btn full" onclick="start('${e.id}')">ابدأ الامتحان</button></div>`).join('')||'<p>مفيش امتحانات لصفك دلوقتي.</p>')+'</div>'})}
+function start(id){busy();run(async()=>{const e=await rpc('get_exam',{p_exam:id});if(!e)throw new Error('الامتحان مش متاح');
+ e.questions=shuffle(e.questions).map(q=>({...q,order:shuffle(q.opts.map((_,i)=>i))}));st.exam=e;st.ans={};st.endAt=Date.now()+e.minutes*6e4;drawExam()})}
+function drawExam(){const e=st.exam;
+ app.innerHTML=`<div class="timer" id="tm"></div>`+e.questions.map((q,i)=>`<div class="q"><b>${i+1}) ${esc(q.text)}</b>${q.img?`<br><img src="${esc(q.img)}">`:''}
+ ${q.order.map(j=>`<label class="opt ${st.ans[q.id]===j?'sel':''}"><input type="radio" name="${q.id}" onchange="pick('${q.id}',${j},this)">${esc(q.opts[j])}</label>`).join('')}</div>`).join('')+`<button class="btn full" onclick="submit()">تسليم الامتحان</button>`;
+ const tick=()=>{const l=Math.max(0,st.endAt-Date.now());const m=Math.floor(l/6e4),s=Math.floor(l%6e4/1e3);$('#tm')&&($('#tm').textContent=`⏱ الوقت المتبقي ${m}:${String(s).padStart(2,'0')}`);if(l<=0){clearInterval(st.timer);submit(true)}};
+ tick();st.timer=setInterval(tick,1000)}
+function pick(q,j,el){st.ans[q]=j;el.closest('.q').querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.closest('.opt').classList.add('sel')}
+function submit(auto){const e=st.exam;if(!auto&&Object.keys(st.ans).length<e.questions.length&&!confirm('فيه أسئلة لسه ما جاوبتهاش. تسلّم؟'))return;
+ clearInterval(st.timer);busy('جاري التصحيح...');run(async()=>{const r=await rpc('submit_exam',{p_exam:e.id,p_student:st.stu.id,p_answers:st.ans});st.res=r;result()})}
+function result(){const r=st.res,p=pct(r.score,r.total);
+ app.innerHTML=`<div class="card score"><div>نتيجتك</div><div class="n">${r.score} / ${r.total}</div>${pill(p)}<p>${p>=85?'ممتاز! كمّل كده 🌟':p>=60?'كويس، راجع الأجزاء الضعيفة 💪':'محتاج مراجعة أكتر، أنا معاك 📚'}</p></div>
+ <div class="card"><h3>مستواك في كل جزء</h3>${Object.entries(r.topics).map(([k,v])=>{const q=pct(v[0],v[1]);return `<div class="row" style="justify-content:space-between"><span>${esc(k)}</span><span>${v[0]}/${v[1]}</span></div><div class="bar ${cls(q)}"><i style="width:${q}%"></i></div><br>`}).join('')}</div>
+ <div class="card"><h3>مراجعة الإجابات</h3>${r.review.map((q,i)=>`<div class="q"><b>${i+1}) ${esc(q.text)}</b>${q.opts.map((o,j)=>`<div class="opt ${j===q.ans?'right':q.chosen===j?'wrong':''}">${esc(o)} ${j===q.ans?'✔':''}</div>`).join('')}</div>`).join('')}</div>
+ <button class="btn ghost full" onclick="exams()">رجوع للامتحانات</button>`}
+/* ---- teacher ---- */
+function tlogin(){if(st.token)return go('tdash');
+ app.innerHTML=`<div class="card"><h2>دخول المدرس</h2><label>الإيميل</label><input id="em" type="email" dir="ltr"><label>الباسورد</label><input id="pw" type="password" dir="ltr"><button class="btn navy full" onclick="login()">دخول</button></div>`}
+function login(){run(async()=>{const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('#em').value.trim(),password:$('#pw').value}});
+ st.token=j.access_token;sessionStorage.setItem('tk',st.token);go('tdash')})}
+function logout(){st.token='';sessionStorage.removeItem('tk');home()}
+async function loadT(){const [e,s,r]=await Promise.all([api('/rest/v1/exams?select=*&order=created_at.desc',{auth:1}),api('/rest/v1/students?select=*&order=name',{auth:1}),api('/rest/v1/results?select=id,exam_id,student_id,score,total,topics,created_at&order=created_at',{auth:1})]);st.D={exams:e,students:s,results:r}}
+async function tdash(){if(!st.token)return tlogin();busy();run(async()=>{await loadT();
+ app.innerHTML=`<div class="tabs">${[['exams','الامتحانات'],['new','رفع امتحان'],['students','الطلاب والمستوى'],['topics','نقاط الضعف'],['msg','رسائل واتساب']].map(([k,l])=>`<button class="${st.tab===k?'on':''}" onclick="st.tab='${k}';tdash()">${l}</button>`).join('')}</div><div id="tb"></div><p style="text-align:center"><a href="#" onclick="logout();return false"><small>تسجيل خروج</small></a></p>`;
+ ({exams:texams,new:tnew,students:tstudents,topics:ttopics,msg:tmsg}[st.tab])()})}
+function texams(){const {exams,students,results:rs}=st.D;const avg=pct(rs.reduce((a,r)=>a+r.score,0),rs.reduce((a,r)=>a+r.total,0));
+ $('#tb').innerHTML=`<div class="stat"><div><b>${students.length}</b>طالب</div><div><b>${rs.length}</b>محاولة</div><div><b>${avg}%</b>متوسط الدرجات</div></div><br>`+exams.map(e=>{const n=rs.filter(x=>x.exam_id===e.id).length;
+ return `<div class="card"><h3>${esc(e.title)}</h3><small>${esc(e.grade)} · ${e.minutes} دقيقة · ${n} محاولة · ${e.published?'منشور':'مخفي'}</small><div class="row" style="margin-top:8px"><button class="btn ghost" onclick="togExam('${e.id}',${!e.published})">${e.published?'إخفاء':'نشر'}</button><button class="btn ghost" onclick="delExam('${e.id}')">حذف</button></div></div>`}).join('')||'<div class="card">لسه ما رفعتش امتحانات.</div>'}
+function togExam(id,v){run(async()=>{await api('/rest/v1/exams?id=eq.'+id,{method:'PATCH',auth:1,body:{published:v}});tdash()})}
+function delExam(id){if(confirm('حذف الامتحان ونتائجه؟'))run(async()=>{await api('/rest/v1/exams?id=eq.'+id,{method:'DELETE',auth:1});tdash()})}
+function wa(p,t){p=String(p||'').replace(/\D/g,'');if(!p)return '';if(p.startsWith('0'))p='2'+p;return 'https://wa.me/'+p+'?text='+encodeURIComponent(t)}
+function parentLink(s,r){const e=st.D.exams.find(x=>x.id===r.exam_id)||{title:''};const p=pct(r.score,r.total);
+ const weak=Object.entries(r.topics).filter(([k,v])=>pct(v[0],v[1])<60).map(([k])=>k);
+ return wa(s.parent_phone,`السلام عليكم ولي أمر الطالب/ة ${s.name}\nنتيجة ${e.title}:\nالدرجة: ${r.score} من ${r.total} (${p}%)\n${weak.length?'نقاط تحتاج مراجعة: '+weak.join('، '):'مستوى ممتاز في كل الأجزاء ✅'}\nأ/ أحمد عبدالتواب - مذكرات المهندس`)}
+const btn='style="padding:5px 9px;font-size:12px;text-decoration:none;display:inline-block"';
+function tstudents(){const {students,results}=st.D;
+ $('#tb').innerHTML=`<div class="card"><h3>مستوى كل طالب</h3><table><tr><th>الطالب</th><th>آخر درجة</th><th>التطور</th><th>واتساب</th></tr>`+students.map(s=>{const r=results.filter(x=>x.student_id===s.id);
+ const sw=`<a class="btn navy" ${btn} target="_blank" href="${wa(s.phone,'أهلاً '+s.name+'، معاك أ/ أحمد عبدالتواب')}">الطالب</a>`;
+ if(!r.length)return `<tr><td>${esc(s.name)}<br><small>${esc(s.grade)}</small></td><td colspan=2>لم يمتحن بعد</td><td>${sw}</td></tr>`;
+ const l=r[r.length-1],pl=pct(l.score,l.total),d=pl-pct(r[0].score,r[0].total),pl2=parentLink(s,l);
+ return `<tr><td>${esc(s.name)}<br><small>${esc(s.grade)}</small></td><td>${pill(pl)}</td><td>${r.length>1?(d>0?'▲ +'+d:d<0?'▼ '+d:'ثابت'):'-'}<br><small>${r.map(x=>pct(x.score,x.total)).join(' ← ')}</small></td><td>${pl2?`<a class="btn wa" ${btn} target="_blank" href="${pl2}">ولي الأمر</a>`:'<small>لا يوجد رقم</small>'} ${sw}</td></tr>`}).join('')+`</table><div class="note">زر "ولي الأمر" بيفتح واتساب برسالة جاهزة فيها الدرجة ونقاط الضعف، وأنت بس تضغط إرسال.</div></div>`}
+function ttopics(){const {students,results}=st.D;const agg=(rs)=>{const a={};rs.forEach(r=>Object.entries(r.topics).forEach(([k,v])=>{a[k]=a[k]||[0,0];a[k][0]+=v[0];a[k][1]+=v[1]}));return a};
+ const list=Object.entries(agg(results)).map(([k,v])=>[k,pct(v[0],v[1])]).sort((a,b)=>a[1]-b[1]);
+ $('#tb').innerHTML=`<div class="card"><h3>أضعف الدروس على مستوى كل الطلاب</h3>`+(list.map(([k,p])=>`<div class="row" style="justify-content:space-between"><span>${esc(k)}</span>${pill(p)}</div><div class="bar ${cls(p)}"><i style="width:${p}%"></i></div><br>`).join('')||'لسه مفيش نتائج')+`</div>
+ <div class="card"><h3>الطلاب المحتاجين متابعة</h3>`+students.map(s=>{const bad=Object.entries(agg(results.filter(r=>r.student_id===s.id))).filter(([k,v])=>pct(v[0],v[1])<60).map(([k])=>k);return bad.length?`<p><b>${esc(s.name)}</b>: ${bad.map(esc).join('، ')}</p>`:''}).join('')+`</div>`}
+function tmsg(){const sel=st.mg||'all';
+ $('#tb').innerHTML=`<div class="card"><h2>رسالة لمجموعة طلاب</h2><label>الصف</label><select id="mg" onchange="st.mg=this.value;st.mtext=$('#mt').value;tmsg()"><option value="all">كل الصفوف</option>${GR.map(g=>`<option ${sel===g?'selected':''}>${g}</option>`).join('')}</select>
+ <label>نص الرسالة</label><textarea id="mt" style="min-height:90px">${esc(st.mtext||'تذكير: فيه امتحان جديد على المنصة. حل الامتحان قبل ميعاد الحصة. أ/ أحمد عبدالتواب')}</textarea>
+ <label>إرسال إلى</label><select id="mto"><option value="s">الطلاب</option><option value="p">أولياء الأمور</option></select>
+ <div class="note">واتساب مش بيسمح بإرسال جماعي تلقائي من رابط. القائمة تحت فيها رابط لكل طالب، تضغط على كل واحد والرسالة جاهزة فيه.</div>
+ <button class="btn navy full" onclick="mlist()">اعرض قائمة الروابط</button><div id="ml"></div></div>`}
+function mlist(){st.mtext=$('#mt').value;const g=$('#mg').value,to=$('#mto').value;
+ const l=st.D.students.filter(s=>(g==='all'||s.grade===g)&&(to==='s'||s.parent_phone));
+ $('#ml').innerHTML=`<p>${l.length} طالب</p>`+l.map(s=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid #eee;padding:6px 0"><span>${esc(s.name)} <small>${esc(s.grade)}</small></span><a class="btn wa" ${btn} target="_blank" href="${wa(to==='s'?s.phone:s.parent_phone,st.mtext)}">إرسال</a></div>`).join('')}
+/* upload */
+function parseBulk(t){const out=[];let cur=null;
+ t.split(/\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{
+  const m=l.match(/^([أابجدabcd1-4١-٤])[\)\.\-:]\s*(.+)$/i);
+  if(m&&cur){let o=m[2],ok=false;if(/[\*✔]\s*$/.test(o)){ok=true;o=o.replace(/[\*✔]\s*$/,'').trim()}cur.opts.push(o);if(ok)cur.ans=cur.opts.length-1}
+  else{if(cur&&cur.opts.length)out.push(cur);let topic='عام',q=l.replace(/^\d+[\)\.\-]\s*/,'');const tm=q.match(/^\[(.+?)\]\s*(.*)$/);if(tm){topic=tm[1];q=tm[2]}cur={text:q,opts:[],ans:0,topic,img:''}}});
+ if(cur&&cur.opts.length)out.push(cur);return out.filter(q=>q.opts.length>=2)}
+function tnew(){
+ $('#tb').innerHTML=`<div class="card"><h2>رفع امتحان جديد</h2>
+ <label>عنوان الامتحان</label><input id="et" placeholder="امتحان شامل على المنهج" value="${esc(st.et||'')}">
+ <div class="row"><div style="flex:2"><label>الصف</label><select id="eg">${GR.map(g=>`<option ${st.eg===g?'selected':''}>${g}</option>`).join('')}</select></div><div style="flex:1"><label>المدة (دقيقة)</label><input id="em" type="number" value="${st.emn||45}"></div></div>
+ <h3 style="margin-top:14px">أضف الأسئلة (اختار طريقة)</h3>
+ <label>١) الصق الأسئلة من وورد أو واتساب</label>
+ <textarea id="bulk" placeholder="[الجبر] ما قيمة س في ٢س=١٠؟&#10;أ) ٣&#10;ب) ٥*&#10;ج) ٧&#10;د) ٩&#10;&#10;[الهندسة] مجموع زوايا المثلث؟&#10;أ) ١٨٠*&#10;ب) ٩٠&#10;ج) ٣٦٠&#10;د) ٢٧٠"></textarea>
+ <div class="note">اكتب علامة * بعد الإجابة الصح. الكلمة بين [ ] هي اسم الدرس (بيطلع منه تقرير نقاط الضعف).</div>
+ <div class="row"><button class="btn navy" onclick="addBulk()">إضافة الأسئلة</button>
+ <label class="btn ghost" style="margin:0">رفع ملف نصي/CSV/JSON<input type="file" accept=".txt,.csv,.json" class="hide" onchange="fileUp(this)"></label></div>
+ <label style="margin-top:12px">٢) سؤال واحد بصورة</label><input id="qt" placeholder="نص السؤال"><input id="qtp" placeholder="اسم الدرس (مثال: الهندسة)" style="margin-top:6px">
+ ${[0,1,2,3].map(i=>`<input class="qo" placeholder="الاختيار ${'أبجد'[i]}" style="margin-top:6px">`).join('')}
+ <label>الإجابة الصح</label><select id="qa"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select>
+ <label>صورة للسؤال (اختياري)</label><input type="file" id="qi" accept="image/*">
+ <button class="btn navy full" onclick="addOne()">إضافة السؤال</button></div>
+ <div class="card"><h3>الأسئلة المضافة (<span id="cnt">0</span>)</h3><div id="dl"></div><button class="btn full" onclick="publish()">نشر الامتحان للطلاب</button></div>`;drawDraft()}
+function keep(){st.et=$('#et').value;st.eg=$('#eg').value;st.emn=$('#em').value}
+function drawDraft(){$('#cnt').textContent=st.draft.length;$('#dl').innerHTML=st.draft.map((q,i)=>`<div class="q"><b>${i+1}) ${esc(q.text)}</b> <small>[${esc(q.topic)}]</small>${q.img?'<br><img src="'+q.img+'" style="max-height:80px">':''}<br><small>${q.opts.map((o,j)=>(j===q.ans?'✔ ':'')+esc(o)).join(' | ')}</small> <a href="#" onclick="st.draft.splice(${i},1);drawDraft();return false">حذف</a></div>`).join('')||'<small>لسه ما أضفتش أسئلة</small>'}
+function addBulk(){const q=parseBulk($('#bulk').value);if(!q.length)return alert('ما قدرتش أفهم الأسئلة. راجع الشكل المكتوب في المثال.');st.draft.push(...q);$('#bulk').value='';drawDraft()}
+function fileUp(i){const f=i.files[0];if(!f)return;f.text().then(t=>{if(f.name.endsWith('.json')){try{JSON.parse(t).forEach(q=>st.draft.push({text:q.text,opts:q.opts,ans:q.ans||0,topic:q.topic||'عام',img:''}))}catch(e){return alert('ملف غير صالح')}}else if(f.name.endsWith('.csv')){t.split('\n').filter(Boolean).forEach(l=>{const c=l.split(',').map(x=>x.trim());if(c.length>=6)st.draft.push({topic:c[0]||'عام',text:c[1],opts:c.slice(2,6),ans:Math.max(0,'1234'.indexOf(c[6]||'1')),img:''})})}else{const q=parseBulk(t);if(!q.length)return alert('ما قدرتش أفهم الملف');st.draft.push(...q)}drawDraft()})}
+function addOne(){const o=[...document.querySelectorAll('.qo')].map(x=>x.value.trim()).filter(Boolean);if(!$('#qt').value.trim()||o.length<2)return alert('اكتب السؤال واختيارين على الأقل');
+ const q={text:$('#qt').value.trim(),topic:$('#qtp').value.trim()||'عام',opts:o,ans:Math.min(+$('#qa').value,o.length-1),img:''};const f=$('#qi').files[0];keep();
+ const fin=()=>{st.draft.push(q);tnew()};if(!f)return fin();const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,700/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);q.img=c.toDataURL('image/jpeg',.7);fin()};im.src=rd.result};rd.readAsDataURL(f)}
+function publish(){const t=$('#et').value.trim();if(!t||!st.draft.length)return alert('اكتب عنوان الامتحان وأضف أسئلة');
+ run(async()=>{const id=uuid();await api('/rest/v1/exams',{method:'POST',auth:1,body:{id,title:t,grade:$('#eg').value,minutes:+$('#em').value||30}});
+  const qs=st.draft.map((q,i)=>({id:uuid(),exam_id:id,pos:i,text:q.text,opts:q.opts,topic:q.topic,img:q.img||null}));
+  await api('/rest/v1/questions',{method:'POST',auth:1,body:qs});
+  await api('/rest/v1/question_keys',{method:'POST',auth:1,body:qs.map((q,i)=>({question_id:q.id,ans:st.draft[i].ans}))});
+  st.draft=[];st.et='';st.tab='exams';await tdash();alert('تم نشر الامتحان ✅')})}
+home();
+</script>
+</body></html>
